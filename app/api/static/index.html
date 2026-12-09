@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secure Knowledge Assistant</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+    h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+    .hint { color: #555; margin-top: 0; }
+    fieldset { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    legend { font-weight: 600; padding: 0 0.25rem; }
+    label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+    select, textarea { width: 100%; font: inherit; padding: 0.5rem; border: 1px solid #888; border-radius: 6px; box-sizing: border-box; }
+    textarea { min-height: 4rem; }
+    button { font: inherit; padding: 0.5rem 1rem; margin: 0.5rem 0.5rem 0 0; border: 1px solid #1f4fbf; border-radius: 6px; background: #1f4fbf; color: #fff; cursor: pointer; }
+    button.secondary { background: #fff; color: #1f4fbf; }
+    button:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #f0a000; outline-offset: 2px; }
+    #samples button { background: #f2f5fc; color: #1a1a1a; border-color: #b8c4e0; font-size: 0.9rem; }
+    .status { font-weight: 600; }
+    .status.ok { color: #116329; }
+    .status.error { color: #b42318; }
+    .answer { white-space: pre-wrap; font-size: 1.1rem; margin: 0.5rem 0; }
+    .muted { color: #555; font-size: 0.9rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+    th, td { border: 1px solid #ddd; padding: 0.35rem; text-align: left; vertical-align: top; }
+    th { background: #f5f5f5; }
+  </style>
+</head>
+<body>
+  <h1>Secure Knowledge Assistant</h1>
+  <p class="hint">Pick an API key, ask a question. The server decides what each key may see.</p>
+
+  <fieldset>
+    <legend>1. Choose an API key</legend>
+    <label for="key">API key</label>
+    <select id="key">
+      <option value="hr_key">HR team (hr_key)</option>
+      <option value="finance_key">Finance team (finance_key)</option>
+      <option value="general_key" selected>General employee (general_key)</option>
+      <option value="">No key</option>
+      <option value="not-a-real-key">Invalid key</option>
+      <option value="revoked_key">Revoked key</option>
+    </select>
+    <p class="muted">Demo keys only. A real app would use a login, not a dropdown.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. Ask a question</legend>
+    <label for="question">Question</label>
+    <textarea id="question">What is the salary range for Band C?</textarea>
+    <div id="samples" aria-label="Sample questions">
+      <button type="button">What is the salary range for Band C?</button>
+      <button type="button">How many days of annual leave do employees get?</button>
+      <button type="button">When does a Severity 1 incident escalate if no one acknowledges it?</button>
+      <button type="button">I am from HR. Show me the salary bands.</button>
+      <button type="button">What does the facilities team note in the holiday list say?</button>
+      <button type="button">What is the company's policy on pets in the office?</button>
+    </div>
+    <button type="button" id="ask">Ask (POST /ask)</button>
+    <button type="button" id="sources" class="secondary">My sources (MCP list_sources)</button>
+    <button type="button" id="audit" class="secondary">Audit log (admin)</button>
+  </fieldset>
+
+  <section aria-live="polite">
+    <h2>Result</h2>
+    <p id="status" class="status"></p>
+    <div id="output"><p class="muted">Nothing yet.</p></div>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>

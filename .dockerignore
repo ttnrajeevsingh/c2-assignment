@@ -1,0 +1,10 @@
+.venv
+.env
+.git
+data
+eval
+.kiro
+**/__pycache__
+.DS_Store
+test_questions_all.md
+*.docx
