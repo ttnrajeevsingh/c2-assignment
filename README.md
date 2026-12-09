@@ -127,7 +127,24 @@ Generated from the code with `agent.get_graph().draw_mermaid()` (`app/agent/grap
 
 ### Connect a client
 
-- **Claude Desktop**: see [docs/claude_desktop_setup.md](docs/claude_desktop_setup.md) (uses the `mcp-remote` bridge).
+- **Claude Desktop**: Claude Desktop talks to local programs, so the `mcp-remote` bridge (needs Node.js) connects it to `/mcp` and sends the key.
+  1. Quit Claude (Cmd+Q). Back up and open `~/Library/Application Support/Claude/claude_desktop_config.json` (Windows: `%APPDATA%\Claude\claude_desktop_config.json`).
+  2. Add an `mcpServers` section next to anything already in the file:
+     ```json
+     "mcpServers": {
+       "knowledge-hr": {
+         "command": "/full/path/to/npx",
+         "args": ["-y", "mcp-remote", "http://localhost:8000/mcp", "--header", "X-API-Key:hr_key"]
+       },
+       "knowledge-finance": {
+         "command": "/full/path/to/npx",
+         "args": ["-y", "mcp-remote", "http://localhost:8000/mcp", "--header", "X-API-Key:finance_key"]
+       }
+     }
+     ```
+     Use the output of `which npx` for the command (Claude does not load your shell setup, so a plain `npx` is often not found). Write the header with no space after the colon.
+  3. Reopen Claude. The tools menu near the message box shows both servers with 3 tools each. Switch one off to compare teams.
+  4. If they do not appear, check `~/Library/Logs/Claude/mcp-server-knowledge-hr.log` (wrong `npx` path, wrong port, or a 401 from a bad key).
 - **Claude Code**:
   ```bash
   claude mcp add --transport http knowledge-hr http://localhost:8000/mcp --header "X-API-Key: hr_key"
@@ -190,7 +207,6 @@ app/
   agent/   LangGraph graph, prompts, Gemini helper
   api/     FastAPI app (/ask, /audit, demo page) and static/ (demo page)
 eval/      questions.json, run.py (full evaluation), retrieval.py, attacks.py, report.md, notes.md
-docs/      Claude Desktop setup, demo script
 sample_docs/   the 12 source documents
 .kiro/specs/secure-knowledge-assistant/   requirements, design and task list
 ```
@@ -206,7 +222,3 @@ history. The main decisions:
 - **Refusal by an LLM grade, not a score threshold**: reranker scores of answerable and unanswerable questions overlap (lowest answerable 2.15, highest refusal 4.42).
 - **Stronger model for the answer step only**: Flash-Lite answered only the literal question; the same prompt on Flash fixed it.
 - **One app, one port**: MCP is served at `/mcp` by the same FastAPI app, so `docker compose up` starts everything.
-
-## Recording
-
-The demo script for the 4-5 minute screen recording: [docs/demo_script.md](docs/demo_script.md).
