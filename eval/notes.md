@@ -8,6 +8,14 @@
 | 2 | Answer prompt asks for complete answers (contacts, extra amounts, related rules) | 30 / 35 | 9 / 9 | 12 / 12 |
 | 3 | Answer step writes the facts first, then the answer; cite main sections over FAQ summaries; `gemini-3.5-flash` for the answer step only | 35 / 35 | 9 / 9 | 12 / 12 |
 | 4 | Same as run 3, repeated to check stability | 35 / 35 | 9 / 9 | 12 / 12 |
+| 5 | Prompt examples replaced with neutral ones (see below); 60-second timeout on Gemini calls | 35 / 35 | 9 / 9 | 12 / 12 |
+
+**Run 5 is the final result.** While tuning after runs 1-2, a few example phrases in the answer
+prompt had been taken from the expected answers (a purchase-quote rule and an on-call
+condition). That puts answer-key content into what Gemini receives, which the task forbids
+("do not index it or feed it to your assistant"). They were replaced with neutral examples that
+have nothing to do with these documents, and all 44 questions were asked again: the score did
+not change, so it does not depend on them. The prompts now contain only general instructions.
 
 (Run 2 added the audit-log check, so security went from 11 to 12 checks.)
 

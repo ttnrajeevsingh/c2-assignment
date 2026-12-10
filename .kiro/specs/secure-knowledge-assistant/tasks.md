@@ -82,6 +82,8 @@ Order matters. Each task ends in something that can be run and checked.
   - Final setup: "facts first" answer prompt (`facts` field filled before `answer`), cite main sections over FAQ summaries, and `GEMINI_ANSWER_MODEL=gemini-3.5-flash` for the answer step only (paid tier). Root cause of the last misses was Flash-Lite answering only the literal question; three prompt changes did not fix it, the stronger model did with the same prompt.
   - Decision (user): evaluation is 1-on-1, so the paid tier is used. Free-tier tuning stopped. Free tier still works with `GEMINI_ANSWER_MODEL` empty (expect a few incomplete answers, runs 1-2).
   - Findings and run history: `eval/notes.md` (appended to the report).
+  - Run 5 (final, 10 Dec): answer-prompt examples that came from the expected answers were replaced with neutral ones (answer key must not be fed to the assistant). All 44 re-asked: 35/35, 9/9, 12/12 unchanged.
+  - Reliability fix: the Gemini client had no timeout, so one unanswered request hung `/ask` forever (seen during run 5). Both Gemini helpers now use a 60-second timeout and retry on timeouts like on 429/503. `eval/run.py` records a dropped connection as a failed question and continues instead of stopping.
   - History:
   - `eval/questions.json` (44), runner (retrieval hit@5, answers, refusals, attacks A3 and A4 through the agent), chunking comparison, `eval/report.md`.
   - Built: `eval/run.py` (answers cached in `eval/cache/answers.json`; `run 7 35` re-asks chosen ids, `run all` re-asks everything), `eval/retrieval.py` extended with hit@1, hit@5 and chapter-level matching, `kb_chapter` index (68 chunks).
@@ -104,6 +106,6 @@ Order matters. Each task ends in something that can be run and checked.
   - `docs/demo_script.md`: 4-5 minute plan with what to say, split into 5 files for the 10 MB upload limit, ffmpeg compression command.
   - _Requirements: R16_
 
-- [ ] 15. Repository and final check
-  - Create the git repository and first commit (`.env` must not be committed).
-  - Fresh clone into a new folder, `docker compose up`, check `/ask` and `eval/attacks.py` against it.
+- [x] 15. Repository and final check
+  - GitHub: `ttnrajeevsingh/c2-assignment`, branch `main` at `1f3b079` (54 files). Checked before pushing: no `.env`, no database, no cache, no Gemini key pattern, no personal paths. `docs/`, `data/`, the answer key and the problem statement are not in the repo (user's choice); the Claude Desktop steps were moved into the README.
+  - Fresh clone from GitHub into a new folder, own empty volumes, `docker compose up --build`: indexed 237 chunks on first start, demo page 200, Band C gives the range for HR and the standard reply for Finance and General, `eval/attacks.py` 11/11 pass. Test stack, volumes and folder removed afterwards.

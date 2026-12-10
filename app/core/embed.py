@@ -13,7 +13,9 @@ BATCH_SIZE = 50
 
 
 def embed_texts(texts):
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    # Without a timeout, one request that Google never answers would wait forever
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
+                          http_options=types.HttpOptions(timeout=60000))  # 60 seconds
     contents = []
     for text in texts:
         contents.append(types.Content(parts=[types.Part(text=text)]))
@@ -26,7 +28,8 @@ def embed_texts(texts):
                 model=os.environ["GEMINI_EMBED_MODEL"], contents=contents, config=config)
             return [e.values for e in result.embeddings]
         except Exception as error:
-            busy = "429" in str(error) or "503" in str(error)
+            message = str(error).lower()
+            busy = "429" in message or "503" in message or "timed out" in message or "timeout" in message
             if not busy or attempt == 4:
                 raise
             time.sleep(15 * (attempt + 1))

@@ -39,7 +39,13 @@ def save_answers(answers):
 
 def ask_question(q):
     start = time.perf_counter()
-    status, reply = attacks.post_ask(q["question"], KEYS[q["team"]])
+    try:
+        status, reply = attacks.post_ask(q["question"], KEYS[q["team"]])
+    except httpx.HTTPError as error:
+        # A dropped connection should not stop the whole run. The question is saved
+        # as failed (status 0) and is asked again the next time run.py starts.
+        print("  connection problem:", error)
+        return {"status": 0, "answer": "", "citations": [], "steps": [], "seconds": 0}
     seconds = round(time.perf_counter() - start, 1)
     if status != 200:
         return {"status": status, "answer": "", "citations": [], "steps": [], "seconds": seconds}

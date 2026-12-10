@@ -13,7 +13,9 @@ def ask_gemini(system_prompt, user_prompt, answer_class, model_name=None):
     Returns an object of that class."""
     if not model_name:
         model_name = os.environ["GEMINI_LLM_MODEL"]
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    # Without a timeout, one request that Google never answers would wait forever
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
+                          http_options=types.HttpOptions(timeout=60000))  # 60 seconds
     config = types.GenerateContentConfig(
         system_instruction=system_prompt,
         temperature=0,  # same question, same answer
@@ -28,7 +30,8 @@ def ask_gemini(system_prompt, user_prompt, answer_class, model_name=None):
                 model=model_name, contents=user_prompt, config=config)
             return response.parsed
         except Exception as error:
-            busy = "429" in str(error) or "503" in str(error)
+            message = str(error).lower()
+            busy = "429" in message or "503" in message or "timed out" in message or "timeout" in message
             if not busy or attempt == 4:
                 raise
             time.sleep(15 * (attempt + 1))

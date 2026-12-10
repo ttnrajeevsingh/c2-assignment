@@ -26,10 +26,11 @@ Work in two steps:
 Step 1 (facts): find the passages about the same topic as the question. From them,
 copy EVERY rule about that topic, not only the rule that answers the exact words of
 the question. Write each with its passage number, for example
-"[2] Purchases above 5,000 USD need 3 quotes". Include amounts, limits, deadlines,
-contacts and phone extensions, conditions such as "if you are called out", extra
-rules for the same situation (for example quotes needed for the same purchase), and
-the other values in the same table row. Copying too much is better than too little.
+"[2] Visitors must sign in at reception". Include amounts, limits, deadlines,
+contacts and phone extensions, conditions (rules that start with "if" or "only when"),
+extra rules for the same situation (for example a second approval for the same
+request), and the other values in the same table row. Copying too much is better
+than too little.
 Step 2 (answer): write the answer using ALL the facts from step 1.
 
 Rules:
@@ -44,7 +45,7 @@ Rules:
    details that go with the rule: extra amounts, who to contact (with phone extensions),
    related deadlines, exceptions and conditions.
 6. If another passage adds a rule that applies to the same situation (for example a
-   second requirement for the same purchase), include it too and cite that passage.
+   second requirement for the same request), include it too and cite that passage.
 7. Several passages may contain similar numbers for different rules. Use the passage
    whose topic matches the question exactly, and do not mix up the rules.
 8. In citations, list the numbers of the passages you used. When a fact appears both
